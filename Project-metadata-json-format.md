@@ -1,6 +1,128 @@
 This page describes the json structure that is used by the initializr. At this point, this is more of a candidate format really until we properly implement it.
 
-## Project metadata
+This is a full example of a json output for a particular service:
+
+```json
+{
+   "dependencies":[
+      {
+         "name":"Core",
+         "content":[
+            {
+               "id": "org.springframework.boot:spring-boot-starter-security",
+               "name": "Security"
+            },
+            {
+               "id": "org.springframework.boot:spring-boot-starter-aop"
+               "name": "AOP",
+               "description": "Support for aspect-oriented programming including spring-aop and AspectJ."
+            }
+         ]
+      },
+      {
+         "name":"I/O",
+         "content":[
+            {
+               "id": "org.springframework.boot:spring-boot-starter-batch",
+               "name": "Batch"
+            },
+            {
+               "id": "org.springframework.boot:spring-boot-starter-integration",
+               "name": "Integration"
+            },
+            {
+               "id": "org.springframework.boot:spring-boot-starter-amqp",
+               "name": "AMQP"
+            }
+         ]
+      },
+      {
+         "name":"Custom",
+         "content":[
+            {
+               "id": "org.acme:foo:1.2.5.RELEASE",
+               "name": "Foo",
+               "description": "Some interesting description of foo"
+            }
+         ]
+      },
+   ],
+   "types":[
+      {
+         "id": "pom.xml",
+         "name": "Maven POM",
+         "description": "Generate a single pom for the project."
+         "action": "/pom.xml",
+         "default": false
+      },
+      {
+         "id": "starter.zip",
+         "name": "Maven Project",
+         "description": "Generate a Maven project."
+         "action": "/starter.zip",
+         "default": true
+      }
+   ],
+   "packagings":[
+      {
+         "id": "jar",
+         "name": "Jar",
+         "selected": true
+      },
+      {
+         "id": "war",
+         "name": "war",
+         "description": "Create a web application project."
+         "selected": false
+      },
+   ],
+   "javaVersions":[
+      {
+         "id": "1.7"
+         "name": "1.7",
+         "default": true
+      },
+      {
+         "id": "1.8"
+         "name": "1.8",
+         "default": false
+      }
+   ],
+   "languages":[
+      {
+         "id": "groovy",
+         "name": "Groovy",
+         "description": "Create a Groovy-based project."
+         "selected": false
+      }
+      {
+         "id": "java",
+         "name": "Java",
+         "selected": true
+      },
+   ],
+   "bootVersions":[
+      {
+         "id": "1.1.3.RELEASE"
+         "name": "1.1.3",
+         "selected": false
+      },
+      {
+         "id": "1.1.2.RELEASE"
+         "name": "1.1.2",
+         "selected": false
+      },
+      {
+         "id": "1.0.2.RELEASE"
+         "name": "1.0.2",
+         "description": "Latest maintenance release of 1.0.x",
+         "selected": false
+      },
+   ]
+}
+```
+
+## Content
 
 Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL. The current capabilities are the following:
 
@@ -27,25 +149,7 @@ A dependency is usually the coordinates of a _starter_ module but it can be just
 
 The name is used as a display name to be shown in whatever UI used by the remote client. The description is optional and is used to provide additional information about the dependency. Similar attributes are used by other concepts.
 
-In the future, we might just as well support several modules for a single dependency. This would work by adding a `dependencies` attributes to the main structure, something like
-
-```json
-{
-  "name": "Display name",
-  "description": "My foo starter",
-  "id": "org.acme.project:project-starter-foo:1.0.1",
-  "dependencies": [
-    {
-      "id": "org.another.project:util:1.2.5" 
-    },
-    {
-      "id": "org.yetanother.project:util2:2.0.1" 
-    },
-  ]
-}
-```
-
-Note that these information in the JSON output is for information only as this drives the way the project is generated.
+Note that a single dependency entry may actually add several dependencies to the project. The service configuration may in the future define extra dependencies for a given entry.
 
 If no version is provided, it is assumed to be driven by the chosen boot version (i.e. `org.foo:bar` vs. `org.foo:bar:1.2.4.RELEASE`).
 
@@ -133,10 +237,3 @@ The `bootVersions` element provides the list of available boot versions
 }
 ```
 
-## Full example
-
-This is a full example of a json output for a particular service:
-
-```json
-
-```
