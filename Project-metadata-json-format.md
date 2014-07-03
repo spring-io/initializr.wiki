@@ -67,13 +67,13 @@ This is a full example of a json output for a particular service:
       {
          "id": "jar",
          "name": "Jar",
-         "selected": true
+         "default": true
       },
       {
          "id": "war",
          "name": "war",
          "description": "Create a web application project.",
-         "selected": false
+         "default": false
       },
    ],
    "javaVersions":[
@@ -93,30 +93,30 @@ This is a full example of a json output for a particular service:
          "id": "groovy",
          "name": "Groovy",
          "description": "Create a Groovy-based project.",
-         "selected": false
+         "default": false
       }
       {
          "id": "java",
          "name": "Java",
-         "selected": true
+         "default": true
       },
    ],
    "bootVersions":[
       {
          "id": "1.1.3.RELEASE",
          "name": "1.1.3",
-         "selected": false
+         "default": false
       },
       {
          "id": "1.1.2.RELEASE",
          "name": "1.1.2",
-         "selected": false
+         "default": false
       },
       {
          "id": "1.0.2.RELEASE",
          "name": "1.0.2",
          "description": "Latest maintenance release of 1.0.x",
-         "selected": false
+         "default": false
       },
    ]
 }
@@ -236,4 +236,3 @@ The `bootVersions` element provides the list of available boot versions
   "default": true
 }
 ```
-
