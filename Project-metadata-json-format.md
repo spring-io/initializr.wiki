@@ -13,7 +13,7 @@ This is a full example of a json output for a particular service:
                "name": "Security"
             },
             {
-               "id": "org.springframework.boot:spring-boot-starter-aop"
+               "id": "org.springframework.boot:spring-boot-starter-aop",
                "name": "AOP",
                "description": "Support for aspect-oriented programming including spring-aop and AspectJ."
             }
@@ -51,14 +51,14 @@ This is a full example of a json output for a particular service:
       {
          "id": "pom.xml",
          "name": "Maven POM",
-         "description": "Generate a single pom for the project."
+         "description": "Generate a single pom for the project.",
          "action": "/pom.xml",
          "default": false
       },
       {
          "id": "starter.zip",
          "name": "Maven Project",
-         "description": "Generate a Maven project."
+         "description": "Generate a Maven project.",
          "action": "/starter.zip",
          "default": true
       }
@@ -72,18 +72,18 @@ This is a full example of a json output for a particular service:
       {
          "id": "war",
          "name": "war",
-         "description": "Create a web application project."
+         "description": "Create a web application project.",
          "selected": false
       },
    ],
    "javaVersions":[
       {
-         "id": "1.7"
+         "id": "1.7",
          "name": "1.7",
          "default": true
       },
       {
-         "id": "1.8"
+         "id": "1.8",
          "name": "1.8",
          "default": false
       }
@@ -92,7 +92,7 @@ This is a full example of a json output for a particular service:
       {
          "id": "groovy",
          "name": "Groovy",
-         "description": "Create a Groovy-based project."
+         "description": "Create a Groovy-based project.",
          "selected": false
       }
       {
@@ -103,17 +103,17 @@ This is a full example of a json output for a particular service:
    ],
    "bootVersions":[
       {
-         "id": "1.1.3.RELEASE"
+         "id": "1.1.3.RELEASE",
          "name": "1.1.3",
          "selected": false
       },
       {
-         "id": "1.1.2.RELEASE"
+         "id": "1.1.2.RELEASE",
          "name": "1.1.2",
          "selected": false
       },
       {
-         "id": "1.0.2.RELEASE"
+         "id": "1.0.2.RELEASE",
          "name": "1.0.2",
          "description": "Latest maintenance release of 1.0.x",
          "selected": false
