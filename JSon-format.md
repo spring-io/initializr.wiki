@@ -1,0 +1,142 @@
+This page describes the json structure that is used by the initializr. At this point, this is more of a candidate format really until we properly implement it.
+
+## Project metadata
+
+Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL. The current capabilities are the following:
+
+* Project dependencies: these are the _starters_ really or actually any dependency that we might want to add to the project.
+* Project types: these define the action that can be invoked on this service and a description of what it would produce (for instance a zip holding a pre-configured Maven project)
+* Packaging: the kind of projects to generate. This merely gives a hint to the component responsible to generate the project (for instance, generate an executable _jar_ project)
+* Java version: the supported java versions
+* Language: the language to use (e.g. Java)
+* Boot version: the Spring Boot version to use
+
+All these capabilities are described below
+
+### Project dependencies
+
+A dependency is usually the coordinates of a _starter_ module but it can be just as well be a regular dependency. A typical dependency structure looks like this:
+
+```json
+{
+  "name": "Display name",
+  "description": "My foo starter",
+  "id": "org.acme.project:project-starter-foo:1.0.1"
+}
+```
+
+The name is used as a display name to be shown in whatever UI used by the remote client. The description is optional and is used to provide additional information about the dependency. Similar attributes are used by other concepts.
+
+In the future, we might just as well support several modules for a single dependency. This would work by adding a `dependencies` attributes to the main structure, something like
+
+```json
+{
+  "name": "Display name",
+  "description": "My foo starter",
+  "id": "org.acme.project:project-starter-foo:1.0.1",
+  "dependencies": [
+    {
+      "id": "org.another.project:util:1.2.5" 
+    },
+    {
+      "id": "org.yetanother.project:util2:2.0.1" 
+    },
+  ]
+}
+```
+
+Note that these information in the JSON output is for information only as this drives the way the project is generated.
+
+If no version is provided, it is assumed to be driven by the chosen boot version (i.e. `org.foo:bar` vs. `org.foo:bar:1.2.4.RELEASE`).
+
+Each dependency belong to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrate this feature:
+
+```json
+{
+  "name": "Core",
+  "description": "A description for the core features provided by this group",
+  "content": [
+    {
+      "name": "Security",
+      "id": "org.springframework.boot:spring-boot-starter-security"
+    },
+    {
+      "name": "Web",
+      "description": "Provides the necessary to build a REST service with JSON",
+      "id": "org.springframework.boot:spring-boot-starter-web"
+    }
+  ]
+}
+```
+
+### Project types
+
+The `types` element defines what kind of project can be generated and how. For instance, if the service exposes the capability to generate a Maven project, this would look like this:
+
+```json
+{
+  "id": "starter.zip",
+  "name": "Maven Project",
+  "description": "Creates a Maven project in zip format",
+  "action": "/starter.zip",
+  "default": true
+}
+```
+
+The default attribute is a hint to select what the service consider to be a good default. It is used in a similar way for other components (java versions, languages, etc).
+
+### Packaging
+
+The `packagings` element is a hint to the kind of project should be generated
+
+```json
+{
+  "id": "java",
+  "name": "war",
+  "default": false
+}
+```
+
+### Java version
+
+The `javaVersions` element provides a list of possible java versions for the project:
+
+```json
+{
+  "id": "1.7",
+  "name": "1.7",
+  "default": true
+}
+```
+
+### Languages
+
+The `languages` element provides a list of possible languages for the project:
+
+```json
+{
+  "id": "java",
+  "name": "Java",
+  "default": true
+}
+```
+
+### Boot version
+
+The `bootVersions` element provides the list of available boot versions
+
+```json
+{
+  "id": "1.1.3.RELEASE",
+  "name": "1.1.3",
+  "default": true
+}
+```
+
+## Full example
+
+This is a full example of a json output for a particular service:
+
+```json
+
+```
