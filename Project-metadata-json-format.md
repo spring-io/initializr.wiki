@@ -9,12 +9,12 @@ This is a full example of a json output for a particular service:
          "name":"Core",
          "content":[
             {
-               "id": "org.springframework.boot:spring-boot-starter-security",
-               "name": "Security"
+               "name": "Security",
+               "id": "org.springframework.boot:spring-boot-starter-security"
             },
             {
-               "id": "org.springframework.boot:spring-boot-starter-aop",
                "name": "AOP",
+               "id": "org.springframework.boot:spring-boot-starter-aop",
                "description": "Support for aspect-oriented programming including spring-aop and AspectJ."
             }
          ]
@@ -23,16 +23,16 @@ This is a full example of a json output for a particular service:
          "name":"I/O",
          "content":[
             {
-               "id": "org.springframework.boot:spring-boot-starter-batch",
-               "name": "Batch"
+               "name": "Batch",
+               "id": "org.springframework.boot:spring-boot-starter-batch"
             },
             {
-               "id": "org.springframework.boot:spring-boot-starter-integration",
-               "name": "Integration"
+               "name": "Integration",
+               "id": "org.springframework.boot:spring-boot-starter-integration"
             },
             {
-               "id": "org.springframework.boot:spring-boot-starter-amqp",
-               "name": "AMQP"
+               "name": "AMQP",
+               "id": "org.springframework.boot:spring-boot-starter-amqp"
             }
          ]
       },
@@ -40,8 +40,8 @@ This is a full example of a json output for a particular service:
          "name":"Custom",
          "content":[
             {
-               "id": "org.acme:foo:1.2.5.RELEASE",
                "name": "Foo",
+               "id": "org.acme:foo:1.2.5.RELEASE",
                "description": "Some interesting description of foo"
             }
          ]
@@ -49,15 +49,15 @@ This is a full example of a json output for a particular service:
    ],
    "types":[
       {
-         "id": "pom.xml",
          "name": "Maven POM",
+         "id": "pom.xml",
          "description": "Generate a single pom for the project.",
          "action": "/pom.xml",
          "default": false
       },
       {
-         "id": "starter.zip",
          "name": "Maven Project",
+         "id": "starter.zip",
          "description": "Generate a Maven project.",
          "action": "/starter.zip",
          "default": true
@@ -65,56 +65,56 @@ This is a full example of a json output for a particular service:
    ],
    "packagings":[
       {
-         "id": "jar",
          "name": "Jar",
+         "id": "jar",
          "default": true
       },
       {
-         "id": "war",
          "name": "war",
+         "id": "war",
          "description": "Create a web application project.",
          "default": false
       },
    ],
    "javaVersions":[
       {
-         "id": "1.7",
          "name": "1.7",
+         "id": "1.7",
          "default": true
       },
       {
-         "id": "1.8",
          "name": "1.8",
+         "id": "1.8",
          "default": false
       }
    ],
    "languages":[
       {
-         "id": "groovy",
          "name": "Groovy",
+         "id": "groovy",
          "description": "Create a Groovy-based project.",
          "default": false
       }
       {
-         "id": "java",
          "name": "Java",
+         "id": "java",
          "default": true
       },
    ],
    "bootVersions":[
       {
+         "name": "Latest",
          "id": "1.1.3.RELEASE",
-         "name": "1.1.3",
          "default": false
       },
       {
-         "id": "1.1.2.RELEASE",
          "name": "1.1.2",
+         "id": "1.1.2.RELEASE",
          "default": false
       },
       {
-         "id": "1.0.2.RELEASE",
          "name": "1.0.2",
+         "id": "1.0.2.RELEASE",
          "description": "Latest maintenance release of 1.0.x",
          "default": false
       },
