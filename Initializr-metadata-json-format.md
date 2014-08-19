@@ -1,4 +1,4 @@
-This page describes the json structure that is used by the initializr. At this point, this is more of a candidate format really until we properly implement it.
+This page describes the json structure that is used by the initializr. Such structure can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
 
 This is a full example of a json output for a particular service:
 
