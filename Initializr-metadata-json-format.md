@@ -237,7 +237,7 @@ The `bootVersions` element provides the list of available boot versions
 
 ## Defaults
 
-The `defaults` element defines the default settings that should be used to generate a project. It can also be used to initialize the form that the user should fill to request the creation of a project.
+The `defaults` element defines the default settings that should be used to generate a project. It can also be used to initialize the form that the user should fill to request the creation of a project. The defaults that are specified in the various section is used to fill in some of these items.
 
 ```json
 {
@@ -246,6 +246,11 @@ The `defaults` element defines the default settings that should be used to gener
   "version": "0.0.1-SNAPSHOT",
   "name": "demo",
   "description": "Demo project for Spring Boot",
-  "packageName": "demo"
+  "packageName": "demo",
+  "type": "starter.zip",
+  "packaging": "jar",
+  "javaVersion": "1.7",
+  "language": "java",
+  "bootVersion": "1.1.5.RELEASE"
 }
 ```
