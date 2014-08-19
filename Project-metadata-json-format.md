@@ -4,66 +4,62 @@ This is a full example of a json output for a particular service:
 
 ```json
 {
-   "dependencies":[
+   "dependencies": [
       {
-         "name":"Core",
-         "content":[
+         "name": "Core",
+         "content": [
             {
                "name": "Security",
-               "id": "org.springframework.boot:spring-boot-starter-security"
+               "id": "security"
             },
             {
                "name": "AOP",
-               "id": "org.springframework.boot:spring-boot-starter-aop",
-               "description": "Support for aspect-oriented programming including spring-aop and AspectJ."
+               "id": "aop"
             }
          ]
       },
       {
-         "name":"I/O",
-         "content":[
+         "name": "I/O",
+         "content": [
             {
                "name": "Batch",
-               "id": "org.springframework.boot:spring-boot-starter-batch"
+               "id": "batch"
             },
             {
                "name": "Integration",
-               "id": "org.springframework.boot:spring-boot-starter-integration"
+               "id": "integration"
             },
             {
                "name": "AMQP",
-               "id": "org.springframework.boot:spring-boot-starter-amqp"
+               "id": "amqp"
             }
          ]
       },
       {
-         "name":"Custom",
-         "content":[
+         "name": "Custom",
+         "content": [
             {
                "name": "Foo",
-               "id": "org.acme:foo:1.2.5.RELEASE",
-               "description": "Some interesting description of foo"
+               "id": "org.acme:foo"
             }
          ]
       },
    ],
-   "types":[
+   "types": [
       {
          "name": "Maven POM",
          "id": "pom.xml",
-         "description": "Generate a single pom for the project.",
          "action": "/pom.xml",
          "default": false
       },
       {
          "name": "Maven Project",
          "id": "starter.zip",
-         "description": "Generate a Maven project.",
          "action": "/starter.zip",
          "default": true
       }
    ],
-   "packagings":[
+   "packagings": [
       {
          "name": "Jar",
          "id": "jar",
@@ -72,11 +68,10 @@ This is a full example of a json output for a particular service:
       {
          "name": "war",
          "id": "war",
-         "description": "Create a web application project.",
          "default": false
       },
    ],
-   "javaVersions":[
+   "javaVersions": [
       {
          "name": "1.7",
          "id": "1.7",
@@ -88,11 +83,10 @@ This is a full example of a json output for a particular service:
          "default": false
       }
    ],
-   "languages":[
+   "languages": [
       {
          "name": "Groovy",
          "id": "groovy",
-         "description": "Create a Groovy-based project.",
          "default": false
       }
       {
@@ -115,10 +109,17 @@ This is a full example of a json output for a particular service:
       {
          "name": "1.0.2",
          "id": "1.0.2.RELEASE",
-         "description": "Latest maintenance release of 1.0.x",
          "default": false
       },
-   ]
+   ],
+   "defaults": {
+      "groupId": "org.test",
+      "artifactId": "demo",
+      "version": "0.0.1-SNAPSHOT",
+      "name": "demo",
+      "description": "Demo project for Spring Boot",
+      "packageName": "demo"
+   }
 }
 ```
 
@@ -132,6 +133,7 @@ Any third party client can retrieve the capabilities of the service by issuing a
 * Java version: the supported java versions
 * Language: the language to use (e.g. Java)
 * Boot version: the Spring Boot version to use
+* Default settings: the settings to use to create a project
 
 All these capabilities are described below
 
@@ -142,32 +144,25 @@ A dependency is usually the coordinates of a _starter_ module but it can be just
 ```json
 {
   "name": "Display name",
-  "description": "My foo starter",
-  "id": "org.acme.project:project-starter-foo:1.0.1"
+  "id": "org.acme.project:project-starter-foo"
 }
 ```
 
-The name is used as a display name to be shown in whatever UI used by the remote client. The description is optional and is used to provide additional information about the dependency. Similar attributes are used by other concepts.
+The name is used as a display name to be shown in whatever UI used by the remote client. The id can be anything, really as the actual dependency definition is defined through configuration. If no id is defined, a default one is built using the `groupId` and `artifactId` of the dependency. Note in particular that the version is **never** used as part of an automatic id.
 
-Note that a single dependency entry may actually add several dependencies to the project. The service configuration may in the future define extra dependencies for a given entry.
-
-If no version is provided, it is assumed to be driven by the chosen boot version (i.e. `org.foo:bar` vs. `org.foo:bar:1.2.4.RELEASE`).
-
-Each dependency belong to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrate this feature:
+Each dependency belong to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrates this feature:
 
 ```json
 {
   "name": "Core",
-  "description": "A description for the core features provided by this group",
   "content": [
     {
       "name": "Security",
-      "id": "org.springframework.boot:spring-boot-starter-security"
+      "id": "security"
     },
     {
       "name": "Web",
-      "description": "Provides the necessary to build a REST service with JSON",
-      "id": "org.springframework.boot:spring-boot-starter-web"
+      "id": "web"
     }
   ]
 }
@@ -181,7 +176,6 @@ The `types` element defines what kind of project can be generated and how. For i
 {
   "id": "starter.zip",
   "name": "Maven Project",
-  "description": "Creates a Maven project in zip format",
   "action": "/starter.zip",
   "default": true
 }
@@ -189,17 +183,21 @@ The `types` element defines what kind of project can be generated and how. For i
 
 The default attribute is a hint to select what the service consider to be a good default. It is used in a similar way for other components (java versions, languages, etc).
 
+The `action` attribute defines the endpoint the client should contact to actually generate a project of that type. Extensions can therefore create custom endpoints and defined them through configuration.
+
 ### Packaging
 
-The `packagings` element is a hint to the kind of project should be generated
+The `packagings` element defines the kind of project that should be generated. 
 
 ```json
 {
+  "name": "jar",
   "id": "java",
-  "name": "war",
-  "default": false
+  "default": true
 }
 ```
+
+The obvious values for this element are `jar` and `war`.
 
 ### Java version
 
@@ -234,5 +232,20 @@ The `bootVersions` element provides the list of available boot versions
   "id": "1.1.3.RELEASE",
   "name": "1.1.3",
   "default": true
+}
+```
+
+## Defaults
+
+The `defaults` element defines the default settings that should be used to generate a project. It can also be used to initialize the form that the user should fill to request the creation of a project.
+
+```json
+{
+  "groupId": "org.test",
+  "artifactId": "demo",
+  "version": "0.0.1-SNAPSHOT",
+  "name": "demo",
+  "description": "Demo project for Spring Boot",
+  "packageName": "demo"
 }
 ```
