@@ -80,6 +80,12 @@ initializr:
     - name: 1.0.2
       id: 1.0.2.RELEASE
       default: false
+  defaults:
+    groupId: org.acme
+    artifactId: sample-project
+    packageName: org.acme.demo
+  env:
+    artifactRepository: https://my-repo/release/
 ```
 
 ### Defaults
@@ -103,3 +109,11 @@ These are the elements that you can configure:
 * `name` (generated from the artifactId if not set)
 * `description`
 * `packageName` (generated from the name if not set)
+
+## Env
+
+The `env` element defines environment option that the service uses.
+
+These are the elements that you can configure:
+
+* `artifactRepository`: the URL of the (maven) repository that should be used to download dependencies. At this point it is only used to download the Spring Boot CLI distribution bundle
