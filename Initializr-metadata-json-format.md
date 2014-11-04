@@ -10,7 +10,8 @@ This is a full example of a json output for a particular service:
          "content": [
             {
                "name": "Security",
-               "id": "security"
+               "id": "security",
+               "description": "Support for Spring Security"
             },
             {
                "name": "AOP",
@@ -50,12 +51,20 @@ This is a full example of a json output for a particular service:
          "name": "Maven POM",
          "id": "pom.xml",
          "action": "/pom.xml",
+         "tags": {
+            "build": "maven",
+            "format": "build"
+         },
          "default": false
       },
       {
          "name": "Maven Project",
          "id": "starter.zip",
          "action": "/starter.zip",
+         "tags": {
+            "build": "maven",
+            "format": "project"
+         },
          "default": true
       }
    ],
@@ -128,7 +137,7 @@ This is a full example of a json output for a particular service:
 Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL. The current capabilities are the following:
 
 * Project dependencies: these are the _starters_ really or actually any dependency that we might want to add to the project.
-* Project types: these define the action that can be invoked on this service and a description of what it would produce (for instance a zip holding a pre-configured Maven project)
+* Project types: these define the action that can be invoked on this service and a description of what it would produce (for instance a zip holding a pre-configured Maven project). Each type may have one more tags that further define what it generates
 * Packaging: the kind of projects to generate. This merely gives a hint to the component responsible to generate the project (for instance, generate an executable _jar_ project)
 * Java version: the supported java versions
 * Language: the language to use (e.g. Java)
@@ -145,12 +154,13 @@ A dependency is usually the coordinates of a _starter_ module but it can be just
 {
   "name": "Display name",
   "id": "org.acme.project:project-starter-foo"
+  "description": "What starter foo does"
 }
 ```
 
 The name is used as a display name to be shown in whatever UI used by the remote client. The id can be anything, really as the actual dependency definition is defined through configuration. If no id is defined, a default one is built using the `groupId` and `artifactId` of the dependency. Note in particular that the version is **never** used as part of an automatic id.
 
-Each dependency belong to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrates this feature:
+Each dependency belongs to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrates this feature:
 
 ```json
 {
@@ -177,6 +187,10 @@ The `types` element defines what kind of project can be generated and how. For i
   "id": "starter.zip",
   "name": "Maven Project",
   "action": "/starter.zip",
+  "tags": {
+    "build": "maven",
+    "format": "project"
+  },
   "default": true
 }
 ```
@@ -184,6 +198,8 @@ The `types` element defines what kind of project can be generated and how. For i
 The default attribute is a hint to select what the service consider to be a good default. It is used in a similar way for other components (java versions, languages, etc).
 
 The `action` attribute defines the endpoint the client should contact to actually generate a project of that type. Extensions can therefore create custom endpoints and defined them through configuration.
+
+The `tags` object is used to categorize the project type and give _hints_ to 3rd party client. For instance, the _build_ tag defines the build system the project is going to use and the _format_ tag defines the format of the generated content (i.e. here a complete project vs. a build file. Note that the `Content-type` header of the reply provides additional metadata).
 
 ### Packaging
 
