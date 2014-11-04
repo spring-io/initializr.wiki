@@ -9,6 +9,7 @@ initializr:
       starters:
         - name: Security
           value: security
+          description: Support for Spring Security
         - name: AOP
           value: aop
     - name: Data
@@ -25,28 +26,27 @@ initializr:
           value: data-gemfire
         - name: Solr
           value: data-solr
-  defaults:
-    groupId: org.foo
-    artifactId: foo-bar
-    version: 1.2.4-SNAPSHOT
-    name: FooBar
-    description: FooBar Project
-    packageName: org.foo.demo  
   types:
       - name: Maven POM
-        id: pom.xml
+        id: maven-build
         default: false
         action: /pom.xml
       - name: Maven Project
-        id: starter.zip
+        id: maven-project
         default: true
+        tags:
+          build: maven
+          format: project
         action: /starter.zip
       - name: Gradle Config
-        id: build.gradle
+        id: gradle-build
         default: false
+        tags:
+          build: gradle
+          format: build
         action: /build.gradle
       - name: Gradle Project
-        id: gradle.zip
+        id: gradle-project
         default: false
         action: /starter.zip
   packagings:
@@ -81,9 +81,12 @@ initializr:
       id: 1.0.2.RELEASE
       default: false
   defaults:
-    groupId: org.acme
-    artifactId: sample-project
-    packageName: org.acme.demo
+    groupId: org.foo
+    artifactId: foo-bar
+    version: 1.2.4-SNAPSHOT
+    name: FooBar
+    description: FooBar Project
+    packageName: org.foo.demo  
   env:
     artifactRepository: https://my-repo/release/
 ```
