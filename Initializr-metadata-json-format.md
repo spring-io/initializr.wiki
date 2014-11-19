@@ -196,7 +196,7 @@ This is a full example of a json output for a service running at `http:/start.sp
 
 ## Content
 
-Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL using the following `Accept` header: `application/vnd.initializr.v2+json` 
+Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL using the following `Accept` header: `application/vnd.initializr.v2+json`. Please note that the metadata may evolve in a non backward compatible way in the future so adding this header ensures the service returns the metadata form you expect.
 
 The current capabilities are the following:
 
@@ -208,14 +208,20 @@ The current capabilities are the following:
 * Boot version: the Spring Boot version to use
 * Additional basic information such as: `groupId`, `artifactId`,  `version`, `name`, `description`, and `packageName`
 
-Each capabilities has a `default` attribute that provides the default value or the id of the default value and a `type` that further define the semantic of the value:
+Each top-level attribute (i.e. capability) has a standard format:
+
+* A `type` attribute that defines the semantic of the attribute (see below)
+* A `default` attribute that defines either the default value or the reference to the default value
+* A `values` attribute that defines the set of acceptable values (if any). This can be hierarchical (with `values` being held in `values`). Each item in a `values` array can have an `id`, `name`, and `description`)
+
+The following attribute `type` are supported:
 
 * `text`: defines a simple text value with no option
 * `single-select`: defines a simple value to be chosen amongst the specified options
 * `hierarchical-multi-select`: defines a hierarchical set of values (values in values) with the ability to select multiple values
 * `action`: a special type that defines the attribute defining the action to use
 
-Each action is define in HAL-compliant URL. For instance, the `maven-project` type template URL is defined as follows:
+Each action is defined as a HAL-compliant URL. For instance, the `maven-project` type template URL is defined as follows:
 
 ```json
 "maven-project": {
@@ -224,7 +230,7 @@ Each action is define in HAL-compliant URL. For instance, the `maven-project` ty
 }
 ```
 
-You can use Spring HATEOAS and the `UriTemplate` in particular to generate an URI from template variables. Note that the variables match the name of top-level attribute in the metadata document.
+You can use Spring HATEOAS and the `UriTemplate` in particular to generate an URI from template variables. Note that the variables match the name of top-level attribute in the metadata document. If you can't parse such URI, the `action` attribute of each type gives you the root action to invoke on the server. This requires more manual handling on your end.
 
 ### Project dependencies
 
