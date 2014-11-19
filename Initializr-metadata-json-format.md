@@ -1,140 +1,204 @@
-This page describes the json structure that is used by the initializr. Such structure can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
+This page describes the json structure of the metadata exposed by the initializr. Such metadata can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
 
-This is a full example of a json output for a particular service:
+This is a full example of a json output for a service running at `http:/start.spring.io`: 
 
 ```json
 {
-   "dependencies": [
+  "_links": {
+    "maven-build": {
+      "href": "http://start.spring.io/pom.xml{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    },
+    "maven-project": {
+      "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    },
+    "gradle-build": {
+      "href": "http://start.spring.io/build.gradle{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    },
+    "gradle-project": {
+      "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    }
+  },
+  "dependencies": {
+    "type": "hierarchical-multi-select",
+    "values": [
       {
-         "name": "Core",
-         "content": [
-            {
-               "name": "Security",
-               "id": "security",
-               "description": "Support for Spring Security"
-            },
-            {
-               "name": "AOP",
-               "id": "aop"
-            }
-         ]
+        "name": "Core",
+        "values": [
+          {
+            "id": "security",
+            "name": "Security",
+            "description": "Support for spring-security"
+          },
+          {
+            "id": "aop",
+            "name": "AOP",
+            "description": "Support for aspect-oriented programming including spring-aop and AspectJ"
+          }
+        ]
       },
       {
-         "name": "I/O",
-         "content": [
-            {
-               "name": "Batch",
-               "id": "batch"
-            },
-            {
-               "name": "Integration",
-               "id": "integration"
-            },
-            {
-               "name": "AMQP",
-               "id": "amqp"
-            }
-         ]
-      },
-      {
-         "name": "Custom",
-         "content": [
-            {
-               "name": "Foo",
-               "id": "org.acme:foo"
-            }
-         ]
-      },
-   ],
-   "types": [
-      {
-         "name": "Maven POM",
-         "id": "pom.xml",
-         "action": "/pom.xml",
-         "tags": {
-            "build": "maven",
-            "format": "build"
-         },
-         "default": false
-      },
-      {
-         "name": "Maven Project",
-         "id": "starter.zip",
-         "action": "/starter.zip",
-         "tags": {
-            "build": "maven",
-            "format": "project"
-         },
-         "default": true
+        "name": "Data",
+        "values": [
+          {
+            "id": "jdbc",
+            "name": "JDBC",
+            "description": "Support for JDBC databases"
+          },
+          {
+            "id": "data-jpa",
+            "name": "JPA",
+            "description": "Support for the Java Persistence API including spring-data-jpa, spring-orm and Hibernate"
+          }      
+        ]
       }
-   ],
-   "packagings": [
+    ]
+  },
+  "type": {
+    "type": "action",
+    "default": "maven-project",
+    "values": [
       {
-         "name": "Jar",
-         "id": "jar",
-         "default": true
+        "id": "maven-build",
+        "name": "Maven POM",
+        "action": "/pom.xml",
+        "tags": {
+          "build": "maven",
+          "format": "build"
+        }
       },
       {
-         "name": "war",
-         "id": "war",
-         "default": false
-      },
-   ],
-   "javaVersions": [
-      {
-         "name": "1.7",
-         "id": "1.7",
-         "default": true
+        "id": "maven-project",
+        "name": "Maven Project",
+        "action": "/starter.zip",
+        "tags": {
+          "format": "project",
+          "build": "maven"
+        }
       },
       {
-         "name": "1.8",
-         "id": "1.8",
-         "default": false
+        "id": "gradle-build",
+        "name": "Gradle Config",
+        "action": "/build.gradle",
+        "tags": {
+          "build": "gradle",
+          "format": "build"
+        }
+      },
+      {
+        "id": "gradle-project",
+        "name": "Gradle Project",
+        "action": "/starter.zip",
+        "tags": {
+          "format": "project",
+          "build": "gradle"
+        }
       }
-   ],
-   "languages": [
+    ]
+  },
+  "packaging": {
+    "type": "single-select",
+    "default": "jar",
+    "values": [
       {
-         "name": "Groovy",
-         "id": "groovy",
-         "default": false
+        "id": "jar",
+        "name": "Jar"
+      },
+      {
+        "id": "war",
+        "name": "War"
       }
+    ]
+  },
+  "javaVersion": {
+    "type": "single-select",
+    "default": "1.7",
+    "values": [
       {
-         "name": "Java",
-         "id": "java",
-         "default": true
-      },
-   ],
-   "bootVersions":[
-      {
-         "name": "Latest",
-         "id": "1.1.3.RELEASE",
-         "default": false
+        "id": "1.6",
+        "name": "1.6"
       },
       {
-         "name": "1.1.2",
-         "id": "1.1.2.RELEASE",
-         "default": false
+        "id": "1.7",
+        "name": "1.7"
       },
       {
-         "name": "1.0.2",
-         "id": "1.0.2.RELEASE",
-         "default": false
+        "id": "1.8",
+        "name": "1.8"
+      }
+    ]
+  },
+  "language": {
+    "type": "single-select",
+    "default": "java",
+    "values": [
+      {
+        "id": "groovy",
+        "name": "Groovy"
       },
-   ],
-   "defaults": {
-      "groupId": "org.test",
-      "artifactId": "demo",
-      "version": "0.0.1-SNAPSHOT",
-      "name": "demo",
-      "description": "Demo project for Spring Boot",
-      "packageName": "demo"
-   }
+      {
+        "id": "java",
+        "name": "Java"
+      }
+    ]
+  },
+  "bootVersion": {
+    "type": "single-select",
+    "default": "1.1.9.RELEASE",
+    "values": [
+      {
+        "id": "1.2.0.RC1",
+        "name": "1.2.0 RC1"
+      },
+      {
+        "id": "1.2.0.BUILD-SNAPSHOT",
+        "name": "1.2.0 (SNAPSHOT)"
+      },
+      {
+        "id": "1.1.9.RELEASE",
+        "name": "1.1.9"
+      },
+      {
+        "id": "1.0.2.RELEASE",
+        "name": "1.0.2"
+      }
+    ]
+  },
+  "groupId": {
+    "type": "text",
+    "default": "org.test"
+  },
+  "artifactId": {
+    "type": "text",
+    "default": "demo"
+  },
+  "version": {
+    "type": "text",
+    "default": "0.0.1-SNAPSHOT"
+  },
+  "name": {
+    "type": "text",
+    "default": "demo"
+  },
+  "description": {
+    "type": "text",
+    "default": "Demo project for Spring Boot"
+  },
+  "packageName": {
+    "type": "text",
+    "default": "demo"
+  }
 }
 ```
 
 ## Content
 
-Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL. The current capabilities are the following:
+Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL using the following `Accept` header: `application/vnd.initializr.v2+json` 
+
+The current capabilities are the following:
 
 * Project dependencies: these are the _starters_ really or actually any dependency that we might want to add to the project.
 * Project types: these define the action that can be invoked on this service and a description of what it would produce (for instance a zip holding a pre-configured Maven project). Each type may have one more tags that further define what it generates
@@ -142,9 +206,25 @@ Any third party client can retrieve the capabilities of the service by issuing a
 * Java version: the supported java versions
 * Language: the language to use (e.g. Java)
 * Boot version: the Spring Boot version to use
-* Default settings: the settings to use to create a project
+* Additional basic information such as: `groupId`, `artifactId`,  `version`, `name`, `description`, and `packageName`
 
-All these capabilities are described below
+Each capabilities has a `default` attribute that provides the default value or the id of the default value and a `type` that further define the semantic of the value:
+
+* `text`: defines a simple text value with no option
+* `single-select`: defines a simple value to be chosen amongst the specified options
+* `hierarchical-multi-select`: defines a hierarchical set of values (values in values) with the ability to select multiple values
+* `action`: a special type that defines the attribute defining the action to use
+
+Each action is define in HAL-compliant URL. For instance, the `maven-project` type template URL is defined as follows:
+
+```json
+"maven-project": {
+  "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+  "templated": true
+}
+```
+
+You can use Spring HATEOAS and the `UriTemplate` in particular to generate an URI from template variables. Note that the variables match the name of top-level attribute in the metadata document.
 
 ### Project dependencies
 
@@ -165,7 +245,7 @@ Each dependency belongs to a group. The idea of the group is to gather similar d
 ```json
 {
   "name": "Core",
-  "content": [
+  "values": [
     {
       "name": "Security",
       "id": "security"
@@ -184,26 +264,25 @@ The `types` element defines what kind of project can be generated and how. For i
 
 ```json
 {
-  "id": "starter.zip",
+  "id": "maven-project",
   "name": "Maven Project",
   "action": "/starter.zip",
   "tags": {
     "build": "maven",
     "format": "project"
-  },
-  "default": true
+  }
 }
 ```
 
-The default attribute is a hint to select what the service consider to be a good default. It is used in a similar way for other components (java versions, languages, etc).
+Note that each id has a related HAL-compliant link that can be used to generate a proper URI based on template variables. The top-level `type` has, as any other attribute, a `default` attribute that is a hint to select what the service consider to be a good default.
 
-The `action` attribute defines the endpoint the client should contact to actually generate a project of that type. Extensions can therefore create custom endpoints and defined them through configuration.
+The `action` attribute defines the endpoint the client should contact to actually generate a project of that type if you can't use the HAL-compliant url.
 
 The `tags` object is used to categorize the project type and give _hints_ to 3rd party client. For instance, the _build_ tag defines the build system the project is going to use and the _format_ tag defines the format of the generated content (i.e. here a complete project vs. a build file. Note that the `Content-type` header of the reply provides additional metadata).
 
 ### Packaging
 
-The `packagings` element defines the kind of project that should be generated. 
+The `packaging` element defines the kind of project that should be generated. 
 
 ```json
 {
@@ -217,56 +296,37 @@ The obvious values for this element are `jar` and `war`.
 
 ### Java version
 
-The `javaVersions` element provides a list of possible java versions for the project:
+The `javaVersion` element provides a list of possible java versions for the project:
 
 ```json
 {
   "id": "1.7",
   "name": "1.7",
-  "default": true
 }
 ```
 
 ### Languages
 
-The `languages` element provides a list of possible languages for the project:
+The `language` element provides a list of possible languages for the project:
 
 ```json
 {
   "id": "java",
   "name": "Java",
-  "default": true
 }
 ```
 
 ### Boot version
 
-The `bootVersions` element provides the list of available boot versions
+The `bootVersion` element provides the list of available boot versions
 
 ```json
 {
   "id": "1.1.3.RELEASE",
   "name": "1.1.3",
-  "default": true
 }
 ```
 
 ## Defaults
 
-The `defaults` element defines the default settings that should be used to generate a project. It can also be used to initialize the form that the user should fill to request the creation of a project. The defaults that are specified in the various section is used to fill in some of these items.
-
-```json
-{
-  "groupId": "org.test",
-  "artifactId": "demo",
-  "version": "0.0.1-SNAPSHOT",
-  "name": "demo",
-  "description": "Demo project for Spring Boot",
-  "packageName": "demo",
-  "type": "starter.zip",
-  "packaging": "jar",
-  "javaVersion": "1.7",
-  "language": "java",
-  "bootVersion": "1.1.5.RELEASE"
-}
-```
+Each top-level element has a `default` attribute that should be used as a hint to generate a default UI to the user.
