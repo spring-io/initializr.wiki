@@ -1,6 +1,6 @@
-This page describes the json structure of the metadata exposed by the initializr. Such metadata can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
+This page describes the hal/json structure of the metadata exposed by the initializr. Such metadata can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
 
-This is a full example of a json output for a service running at `http:/start.spring.io`: 
+This is a full example of an output for a service running at `http:/start.spring.io`: 
 
 ```json
 {
@@ -196,7 +196,7 @@ This is a full example of a json output for a service running at `http:/start.sp
 
 ## Content
 
-Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL using the following `Accept` header: `application/vnd.initializr.v2+json`. Please note that the metadata may evolve in a non backward compatible way in the future so adding this header ensures the service returns the metadata form you expect.
+Any third party client can retrieve the capabilities of the service by issuing a `GET` on the root URL using the following `Accept` header: `application/vnd.initializr.v2+json`. Please note that the metadata may evolve in a non backward compatible way in the future so adding this header ensures the service returns the metadata format you expect.
 
 The current capabilities are the following:
 
@@ -221,7 +221,7 @@ The following attribute `type` are supported:
 * `hierarchical-multi-select`: defines a hierarchical set of values (values in values) with the ability to select multiple values
 * `action`: a special type that defines the attribute defining the action to use
 
-Each action is defined as a HAL-compliant URL. For instance, the `maven-project` type template URL is defined as follows:
+Each action is defined as a HAL-compliant URL. For instance, the `maven-project` type templated URL is defined as follows:
 
 ```json
 "maven-project": {
@@ -230,7 +230,7 @@ Each action is defined as a HAL-compliant URL. For instance, the `maven-project`
 }
 ```
 
-You can use Spring HATEOAS and the `UriTemplate` in particular to generate an URI from template variables. Note that the variables match the name of top-level attribute in the metadata document. If you can't parse such URI, the `action` attribute of each type gives you the root action to invoke on the server. This requires more manual handling on your end.
+You can use Spring HATEOAS and the `UriTemplate` helper in particular to generate an URI from template variables. Note that the variables match the name of top-level attribute in the metadata document. If you can't parse such URI, the `action` attribute of each type gives you the root action to invoke on the server. This requires more manual handling on your end.
 
 ### Project dependencies
 
