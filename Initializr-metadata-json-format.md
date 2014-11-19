@@ -239,7 +239,7 @@ A dependency is usually the coordinates of a _starter_ module but it can be just
 ```json
 {
   "name": "Display name",
-  "id": "org.acme.project:project-starter-foo"
+  "id": "org.acme.project:project-starter-foo",
   "description": "What starter foo does"
 }
 ```
@@ -293,8 +293,7 @@ The `packaging` element defines the kind of project that should be generated.
 ```json
 {
   "name": "jar",
-  "id": "java",
-  "default": true
+  "id": "java"
 }
 ```
 
@@ -307,7 +306,7 @@ The `javaVersion` element provides a list of possible java versions for the proj
 ```json
 {
   "id": "1.7",
-  "name": "1.7",
+  "name": "1.7"
 }
 ```
 
@@ -318,7 +317,7 @@ The `language` element provides a list of possible languages for the project:
 ```json
 {
   "id": "java",
-  "name": "Java",
+  "name": "Java"
 }
 ```
 
@@ -329,7 +328,7 @@ The `bootVersion` element provides the list of available boot versions
 ```json
 {
   "id": "1.1.3.RELEASE",
-  "name": "1.1.3",
+  "name": "1.1.3"
 }
 ```
 
