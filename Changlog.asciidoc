@@ -16,4 +16,9 @@ Because of that, it may be hard to track what has changed; this page provides a 
 * https://github.com/spring-io/initializr/issues/43[#43]: add _tag_ section to the `type` element to express more metadata about a particular type
 * https://github.com/spring-io/initializr/issues/38[#38]: associate a more meaningful HTTP status code for well-known exception types. Previously `500` was wrongly used for all of them.
 * https://github.com/spring-io/initializr/issues/41[#41]: fix potential NPE with unknown Spring Boot starter
- 
+* https://github.com/spring-io/initializr/issues/40[#40]: add support for dependency description
+* https://github.com/spring-io/initializr/issues/36[#36]: the name of the project archive now depends on the value of the `artifactId` attribute. As a result, the default archive name is no longer `starter.zip` but `demo.zip`
+* https://github.com/spring-io/initializr/issues/32[#32]: add specific metrics, available from the `/metrics` endpoint
+* https://github.com/spring-io/initializr/issues/26[#26]: available Spring Boot versions are now retrieved from spring.io; it is no longer necessary to refresh the configuration and redeploy the instance when a new Spring Boot release is available
+* https://github.com/spring-io/initializr/issues/33[#33]: older STS version can now use the Spring Boot project wizard again
+* https://github.com/spring-io/initializr/issues/31[#31]: the `/spring` endpoint now redirects to the official repository location to use to download the latest CLI bundle
