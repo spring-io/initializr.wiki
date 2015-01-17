@@ -206,13 +206,13 @@ The current capabilities are the following:
 * Java version: the supported java versions
 * Language: the language to use (e.g. Java)
 * Boot version: the Spring Boot version to use
-* Additional basic information such as: `groupId`, `artifactId`,  `version`, `name`, `description`, and `packageName`
+* Additional basic information such as: `groupId`, `artifactId`,  `version`, `name`, `description` and `packageName`
 
 Each top-level attribute (i.e. capability) has a standard format:
 
 * A `type` attribute that defines the semantic of the attribute (see below)
 * A `default` attribute that defines either the default value or the reference to the default value
-* A `values` attribute that defines the set of acceptable values (if any). This can be hierarchical (with `values` being held in `values`). Each item in a `values` array can have an `id`, `name`, and `description`)
+* A `values` attribute that defines the set of acceptable values (if any). This can be hierarchical (with `values` being held in `values`). Each item in a `values` array can have an `id`, `name` and `description`)
 
 The following attribute `type` are supported:
 
