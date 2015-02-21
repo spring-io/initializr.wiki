@@ -119,4 +119,8 @@ The `env` element defines environment option that the service uses.
 
 These are the elements that you can configure:
 
-* `artifactRepository`: the URL of the (maven) repository that should be used to download dependencies. At this point it is only used to download the Spring Boot CLI distribution bundle
+* `artifactRepository`: the URL of the (maven) repository that should be used to download dependencies. At this point it is only used to download the Spring Boot CLI distribution bundle.
+* `springBootMetadataUrl` the URL of the resource that provides the list of available Spring Boot versions.
+* `forceSsl`: a boolean flag that determines if we should use `https` even when browsing a resource via `http`. This is _enabled_ by default.
+* `fallbackApplicationName`: the name of the _default_ application. Application names are generated based on the project's name. However, some user input may result in an invalid identifier for a Java class name for instance.
+* `invalidApplicationNames`: a fixed list of invalid application names. If a project generation uses one of these names, the fallback is used instead
