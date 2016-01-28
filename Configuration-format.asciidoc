@@ -45,7 +45,7 @@ initializr:
 
 You can then use the `foo-bom` and `foo-repo` in a "dependency" or "dependency group" section.
 
-NOTE: The `spring-milestones` and `spring-snapshots` repositories are available by default.
+NOTE: The `spring-milestones` and `spring-snapshots` repositories are available by default. Please not that these are just references and won't impact the project unless you choose a dependency that explicitly refer to a bom and/or repo by id. Check the example below for more details.
 
 ## Dependencies section
 
