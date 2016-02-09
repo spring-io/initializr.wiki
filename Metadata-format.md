@@ -229,7 +229,7 @@ Each action is defined as a HAL-compliant URL. For instance, the `maven-project`
 
 ```json
 "maven-project": {
-  "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+  "href": "https://start.spring.io/starter.zip?type=maven-project{&dependencies,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
   "templated": true
 }
 ```
