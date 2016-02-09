@@ -1,6 +1,6 @@
 This page describes the hal/json structure of the metadata exposed by the initializr. Such metadata can be used by third party clients to provide a list of options and default settings that can be used to request the creation of a project.
 
-This is a full example of an output for a service running at `http:/start.spring.io`: 
+This is a full example of an output for a service running at `https:/start.spring.io`: 
 
 ```json
 {
