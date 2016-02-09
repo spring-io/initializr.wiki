@@ -5,20 +5,24 @@ This is a full example of an output for a service running at `http:/start.spring
 ```json
 {
   "_links": {
-    "maven-build": {
-      "href": "http://start.spring.io/pom.xml{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
-      "templated": true
-    },
-    "maven-project": {
-      "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+    "dependencies": {
+      "href": "https://start.spring.io/dependencies{?bootVersion}",
       "templated": true
     },
     "gradle-build": {
-      "href": "http://start.spring.io/build.gradle{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "href": "https://start.spring.io/build.gradle?type=gradle-build{&dependencies,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
       "templated": true
     },
     "gradle-project": {
-      "href": "http://start.spring.io/starter.zip{?dependencies,type,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "href": "https://start.spring.io/starter.zip?type=gradle-project{&dependencies,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    },
+    "maven-build": {
+      "href": "https://start.spring.io/pom.xml?type=maven-build{&dependencies,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
+      "templated": true
+    },
+    "maven-project": {
+      "href": "https://start.spring.io/starter.zip?type=maven-project{&dependencies,packaging,javaVersion,language,bootVersion,groupId,artifactId,version,name,description,packageName}",
       "templated": true
     }
   },
@@ -336,4 +340,4 @@ The `bootVersion` element provides the list of available boot versions
 
 ## Defaults
 
-Each top-level element has a `default` attribute that should be used as a hint to generate a default UI to the user.
+Each top-level element has a `default` attribute that should be used as a hint to provide the default value in the relevant UI component.
