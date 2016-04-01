@@ -5,7 +5,7 @@ Spring Initializr (start.spring.io) provides an opinionated, web based generator
 These guidelines aim to balance:
 
 . An opinionated getting started experience
-. Alignment with the overall direction of the Spring 
+. Alignment with the overall direction of the Spring ecosystem 
 . Community contributions
 . Community confidence in the long term viability and support for 3rd party starters
 
