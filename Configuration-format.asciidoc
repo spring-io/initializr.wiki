@@ -25,6 +25,8 @@ The `env` element defines environment option that the service uses:
 * `invalidApplicationNames`: a fixed list of invalid application names. If a project generation uses one of these names, the fallback is used instead
 * `invalidPackageNames`: a fixed list of invalid package names. If a project generation uses one of these names, the default is used instead
 * `googleAnalyticsTrackingCode`: the Google Analytics code to use. If this is set, Google analytics is automatically enabled
+* `kotlin`: kotlin-specific settings. For now, only the kotlin version to use can be configured
+* `maven`: maven-specified settings. A custom maven parent POM can be defined and whether or not the `spring-boot-dependencies` BOM should be automatically added to the project
 
 If some of your dependencies require a custom Bill of Materials (BOM) and/or a custom repository, you can add them here and use the id as a reference. For instance, let's say that you want to integrate with library `foo` and it requires a `foo-bom` and a `foo-repo`. You can configure things as follows:
 
