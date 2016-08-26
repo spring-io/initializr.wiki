@@ -3,7 +3,7 @@
 
 This page describes the configuration structure that is used by the initializr. The metadata provided through configuration are actually used to generate the link:Project-metadata-json-output[Project metadata json format].
 
-TIP: A good way to get started with the configuration is to look at the {service}/application.yml[configuration of the production instance] and check the end-result on https://start.spring.io
+TIP: A good way to get started with the configuration is to look at the {service}/src/main/resources/application.yml[configuration of the production instance] and check the end-result on https://start.spring.io
 
 The configuration is split in several sections:
 
