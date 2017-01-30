@@ -8,6 +8,8 @@ Each dependency can be associated to one or more link. Essentially, each link de
 * The link itself (can be templated, see below)
 * An optional _description_ (or _title_)
 
+NOTE: Links order is respected so if the client can only show one link, it should chose the first one.
+
 ### Relation (`rel`)
 The following `rel` value are currently officially supported:
 
