@@ -37,7 +37,23 @@ This is a full example of an output for a service running at `https:/start.sprin
           {
             "id": "security",
             "name": "Security",
-            "description": "Support for spring-security"
+            "description": "Support for spring-security",
+            "_links": {
+              "guide": [
+                {
+                  "href": "https://spring.io/guides/gs/securing-web/",
+                  "title": "Securing a Web Application"
+                },
+                {
+                  "href": "https://spring.io/guides/tutorials/spring-boot-oauth2/",
+                  "title": "Spring Boot and OAuth2"
+                },
+              ],
+              "reference": {
+                "href": "http://docs.spring.io/spring-boot/docs/{bootVersion}/reference/htmlsingle/#boot-features-security",
+                "templated": true
+              }
+            }
           },
           {
             "id": "aop",
