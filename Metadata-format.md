@@ -266,6 +266,8 @@ A dependency is usually the coordinates of a _starter_ module but it can be just
 }
 ```
 
+Each dependency can have _links_ (in a HAL-compliant format). In the example above the security starter has 2 links to "guide" and one link to "reference". "guide" and "reference" are relations, they provide a semantic to the link. A link can have a _title_ and its URI can be templated. At the moment, the only valid parameter is `bootVersion`.
+
 The name is used as a display name to be shown in whatever UI used by the remote client. The id can be anything, really as the actual dependency definition is defined through configuration. If no id is defined, a default one is built using the `groupId` and `artifactId` of the dependency. Note in particular that the version is **never** used as part of an automatic id.
 
 Each dependency belongs to a group. The idea of the group is to gather similar dependencies and order them. Here is a `core` group that illustrates this feature:
