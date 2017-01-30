@@ -62,6 +62,7 @@ A `dependency` has the following basic characteristics:
 * A `scope` (can be `compile`, `runtime`, `provided` or `test`)
 * The reference to a `bom` or a `repository` that must be added to the project once that dependency is added
 * A `versionRange` used to determine the Spring Boot versions that are compatible with the dependency
+* Links to resources such as a guide or a reference doc section
 
 TIP: Check {code}/src/main/groovy/io/spring/initializr/metadata/Dependency.groovy[the code] for a full list of the available configuration options.
 
