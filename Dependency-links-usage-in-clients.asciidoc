@@ -17,7 +17,7 @@ The following `rel` value are currently officially supported:
 * **reference**: the link points to a section of a developer guide typically or any page that documents how to use the dependency
 
 ### Link (`href`)
-The url can be templated if it's actual value can change according to the environment. An url parameter is specified with curly braces, something like `https://example.com/doc/{bootVersion}/section` defines a `bootVersion` parameter.
+The url can be templated if its actual value can change according to the environment. An URL parameter is specified with curly braces, something like `https://example.com/doc/{bootVersion}/section` defines a `bootVersion` parameter.
 
 The following attributes are currently supported:
 
@@ -26,13 +26,13 @@ The following attributes are currently supported:
 NOTE: If an URL defines a parameter that the client doesn't know, it should probably ignore the link altogether
 
 ### Description (`title`)
-Each link can have an _optional_ description that can be used when rendering the link in a UI.
+Each link can have an _optional_ description that can be used when rendering the link in an UI.
 
 If the link does not have one, clients are strongly advized to generate a default based on the relation. For instance, the default description for a link with `rel` **reference** could be "Reference Doc".
 
 ## Format
 
-Links are exposed as a `_links` element and are HAL-compliant. If more than one link have the same relation, they are grouped in a JSON array. Otherwise, the link is the direct child of the relation it is associated to. Here is an example:
+Links are exposed as a `_links` element and are HAL-compliant. If more than one link has the same relation, they are grouped in a JSON array. Otherwise, the link is the direct child of the relation it is associated to. Here is an example:
 
 ```json
 {
