@@ -40,6 +40,16 @@
 
 - Add a dependency on `spring-restdocs-asciidoctor` in Spring REST Docs projects
 
+#### Configure a repository
+
+- Add https://repo.spring.io/milestone when using a Spring Boot milestone
+- Add https://repo.spring.io/snapshot when using a Spring Boot snapshot
+
+#### Configure a plugin repository
+
+- Add https://repo.spring.io/milestone when using a Spring Boot milestone
+- Add https://repo.spring.io/snapshot when using a Spring Boot snapshot
+
 ### Gradle
 
 #### Add a dependency
@@ -55,3 +65,13 @@
 - Configure the `asciidoctor` task to depend on the `test` task in Spring REST Docs projects
 - Configure the `asciidoctor` task to use the snippets directory as an input in Spring REST Docs projects
 - Configure the `test` task to declare the snippets directory as an output in Spring REST Docs projects
+
+#### Add a repository
+
+- Add https://repo.spring.io/milestone when using a Spring Boot milestone
+- Add https://repo.spring.io/snapshot when using a Spring Boot snapshot
+
+#### Add a buildscript repository
+
+- Add https://repo.spring.io/milestone when using a Spring Boot milestone
+- Add https://repo.spring.io/snapshot when using a Spring Boot snapshot
