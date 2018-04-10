@@ -31,14 +31,19 @@
 #### Add a plugin
 
 - Add the Asciidoctor plugin to Spring REST Docs projects
+- Add `org.codehaus.gmavenplus:gmavenplus-plugin` to Groovy projects
+- Add `org.jetbrains.kotlin:kotlin-maven-plugin` to Kotlin projects
 
 #### Configure a plugin execution
 
 - Generate documentation during the `prepare-package` phase in Spring REST Docs projects
+- Configure GMaven+ executions when initialising a Groovy project
+- Configure Kotlin Maven Plugin executions when initialising a Groovy project
 
 #### Configure a plugin dependency
 
-- Add a dependency on `spring-restdocs-asciidoctor` in Spring REST Docs projects
+- Add a dependency on `spring-restdocs-asciidoctor` to the Asciidoctor plugin in Spring REST Docs projects
+- Add a dependency on `org.jetbrains.kotlin:kotlin-maven-allopen` to the Kotlin Maven plugin in Kotlin projects
 
 #### Configure a repository
 
@@ -59,6 +64,7 @@
 #### Apply a plugin
 
 - Apply the Asciidoctor plugin to Spring REST Docs projects
+- Apply `org.jetbrains.kotlin:kotlin-gradle-plugin` and `org.jetbrains.kotlin:kotlin-allopen` when initialising a Kotlin project
 
 #### Configure a task
 
