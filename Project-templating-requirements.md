@@ -71,6 +71,7 @@
 - Configure the `asciidoctor` task to depend on the `test` task in Spring REST Docs projects
 - Configure the `asciidoctor` task to use the snippets directory as an input in Spring REST Docs projects
 - Configure the `test` task to declare the snippets directory as an output in Spring REST Docs projects
+- Configure the `kotlinOptions` of the `compileKotlin` and `compileTestKotlin` tasks when initialising a Kotlin project
 
 #### Add a repository
 
