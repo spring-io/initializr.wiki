@@ -21,6 +21,12 @@
 #### Add a dependency
 
 - Add a dependency with the appropriate scope when a checkbox is selected
+- Add a dependency on `org.codehaus.groovy:groovy` when initialising a Groovy project
+- Add a dependency on `org.jetbrains.kotlin:kotlin-reflect` when initialising a Kotlin project
+- Add a dependency on `org.jetbrains.kotlin:kotlin-stdlib` when building a Kotlin project on Java 6
+- Add a dependency on `org.jetbrains.kotlin:kotlin-stdlib-jdk7` when building a Kotlin project on Java 7
+- Add a dependency on `org.jetbrains.kotlin:kotlin-stdlib-jdk8` when building a Kotlin project on Java 8 or later
+- Add a dependency on `org.springframework.boot:spring-boot-starter-test` to all projects
 
 #### Add a plugin
 
@@ -49,4 +55,3 @@
 - Configure the `asciidoctor` task to depend on the `test` task in Spring REST Docs projects
 - Configure the `asciidoctor` task to use the snippets directory as an input in Spring REST Docs projects
 - Configure the `test` task to declare the snippets directory as an output in Spring REST Docs projects
-
