@@ -1,5 +1,5 @@
 = Welcome!
 
-Spring Initializr has now a dedicated https://docs.spring.io/initializr/docs/current/reference/html/[reference guide] that replaces most of the content that used to be on this wiki.
+Spring Initializr has now a dedicated https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/[reference guide] that replaces most of the content that used to be on this wiki.
 
 If you'd like to add your open source starter on start.spring.io, check the link:Guidelines-for-3rd-Party-Starters[]
