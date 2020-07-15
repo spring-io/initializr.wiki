@@ -1,5 +1,6 @@
-= Welcome!
+Spring Initializr provides an extensible API to generate JVM-based projects
 
-Spring Initializr has now a dedicated https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/[reference guide] that replaces most of the content that used to be on this wiki.
+== Release Notes
+See the following release notes for upgrade instructions and _new and noteworthy_ features:
 
-If you'd like to add your open source starter on start.spring.io, check the link:Guidelines-for-3rd-Party-Starters[]
+- link:Spring-Initializr-0.9-Release-Notes[v0.9]
