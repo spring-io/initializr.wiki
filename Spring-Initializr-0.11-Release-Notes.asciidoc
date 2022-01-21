@@ -1,9 +1,5 @@
 :docs: https://docs.spring.io/initializr/docs/0.11.0/reference/html/
 
-= Spring Initializr 0.11 Release Notes
-
-
-
 == Upgrading from Initializr 0.10
 
 
