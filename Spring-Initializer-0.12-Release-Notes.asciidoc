@@ -1,0 +1,28 @@
+:docs: https://docs.spring.io/initializr/docs/0.12.0/reference/html/
+
+= Spring Initializr 0.12 Release Notes
+
+
+
+== Upgrading from Initializr 0.11
+0.12 should be 100% backward compatible with 0.11.
+
+
+
+== New and Noteworthy
+
+
+
+=== Dependency Upgrades
+Spring Initializr 0.12 moves to Spring Boot 2.6.
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+- Gradle 7.3
+- Maven 3.8.4
+
+
+
+== Deprecations in Spring Initializr 0.11
+
+None.
