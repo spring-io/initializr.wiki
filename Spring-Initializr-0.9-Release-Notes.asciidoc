@@ -1,9 +1,5 @@
 :docs: https://docs.spring.io/initializr/docs/0.9.0/reference/html/
 
-= Spring Initializr 0.9 Release Notes
-
-
-
 == Upgrading from Initializr 0.8
 
 
