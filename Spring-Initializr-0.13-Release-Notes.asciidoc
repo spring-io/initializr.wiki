@@ -1,0 +1,25 @@
+:docs: https://docs.spring.io/initializr/docs/0.13.0/reference/html/
+
+== Upgrading from Initializr 0.12
+0.13 should be 100% backward compatible with 0.12.
+
+
+
+== New and Noteworthy
+
+=== Support for Groovy 4
+Support for Groovy 4 is available.
+
+
+=== Dependency Upgrades
+Spring Initializr 0.13 moves to Spring Boot 2.7.
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+- GMavenPlus 1.13.1 
+- Gradle 7.5.1
+- Maven 3.8.6
+
+== Deprecations in Spring Initializr 0.13
+
+None.
