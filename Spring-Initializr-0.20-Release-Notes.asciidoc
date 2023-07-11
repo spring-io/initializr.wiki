@@ -3,6 +3,9 @@
 == Upgrading from Initializr 0.13
 Initializr `0.20` uses Spring Boot 3, and therefore requires Java 17.
 
+=== ProjectGenerationContext disables proxyBeanMethods by default
+Configuration classes annotated with `@ProjectGenerationContext` do not proxy bean methods by default anymore.
+If you were relying on 'inter-bean references' via direct method calls, you will need to set the attribute to `true` explicitly.
 
 == New and Noteworthy
 
@@ -29,6 +32,16 @@ Numerous third-party dependencies have also been updated, some of the more notew
 
 - Gradle 7.6.2
 - Maven 3.9.3
+
+=== Miscellaneous
+
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* Support for resolving plugin versions from a POM.
+* Improved build and raw text test assertions.
+
+
+
 
 == Deprecations in Spring Initializr 0.20
 
