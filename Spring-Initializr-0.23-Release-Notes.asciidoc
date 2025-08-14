@@ -2,7 +2,20 @@
 
 == Upgrading from Initializr 0.22
 
-TBD
+=== YAML configuration file support
+
+Support for YAML configuration files has been added. Please update your initializr configuration to set the supported configuration file formats, e.g. to something like this:
+
+[source,yaml]
+----
+  configuration-file-formats:
+    - name: Properties
+      id: properties
+      default: true
+    - name: YAML
+      id: yaml
+      default: false
+----
 
 == New and Noteworthy
 
