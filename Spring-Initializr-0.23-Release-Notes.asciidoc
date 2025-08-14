@@ -8,6 +8,7 @@ Support for YAML configuration files has been added. Please update your initiali
 
 [source,yaml]
 ----
+initializr:
   configuration-file-formats:
     - name: Properties
       id: properties
