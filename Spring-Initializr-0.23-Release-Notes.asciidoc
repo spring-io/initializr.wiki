@@ -1,0 +1,27 @@
+:docs: https://docs.spring.io/initializr/docs/0.23.0/reference/html/
+
+== Upgrading from Initializr 0.22
+
+TBD
+
+== New and Noteworthy
+
+TBD
+
+=== Dependency Upgrades
+
+TBD
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+- TBD
+
+=== Miscellaneous
+
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* TBD
+
+== Deprecations in Spring Initializr 0.23
+
+* TBD
