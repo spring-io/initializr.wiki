@@ -3,6 +3,12 @@ Spring Initializr provides an extensible API to generate JVM-based projects
 == Release Notes
 See the following release notes for upgrade instructions and _new and noteworthy_ features:
 
+- link:Spring-Initializr-0.23-Release-Notes[v0.23]
+
+- link:Spring-Initializr-0.22-Release-Notes[v0.22]
+
+- link:Spring-Initializr-0.21-Release-Notes[v0.21]
+
 - link:Spring-Initializr-0.20-Release-Notes[v0.20]
 
 - link:Spring-Initializr-0.13-Release-Notes[v0.13]
